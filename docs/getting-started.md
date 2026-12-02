@@ -49,6 +49,44 @@ py -3.12 -m noodles.uninstall
 
 If you use a custom Serpentine3D plugin folder, pass its path with `--destination` to both the bridge installer and the uninstaller. Both also read `SERP3D_PLUGIN_DIR` when you omit the option.
 
+## Linux setup
+
+Use a writable checkout on Linux. The reference setup pairs Python 3.12 with Serpentine3D on Linux. Download and install Serpentine3D separately to work with its CAD scene.
+
+### Start NoodleS
+
+Run **Install NoodleS.sh** from the repository folder. It creates a local Python environment, installs the dependencies and NoodleSBridge, and registers `.noodles` files for your Linux account. Start Serpentine3D for CAD features and run **Launch NoodleS.sh** to open the editor.
+
+For manual setup, run these commands from the repository folder. The bridge installation step is optional for data and math graphs.
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m noodles.install_bridge
+.venv/bin/python -m noodles.install_file_association
+.venv/bin/python -m noodles
+```
+
+Run **Launch NoodleS.sh** for subsequent launches. To try **First Graph**, start with an empty Serpentine3D document and open the example from the terminal.
+
+```bash
+.venv/bin/python -m noodles "examples/First Graph.noodles"
+```
+
+Double-click a `.noodles` file in your file manager to open its graph in a new NoodleS window. Setup registers the NoodleS icon for the file type. If the checkout moves, rerun `noodles.install_file_association` with the Python interpreter in the new checkout to update the paths Linux uses.
+
+### Uninstall NoodleS
+
+Save your work, close NoodleS and Serpentine3D, then run **Uninstall NoodleS.sh** in the checkout that you installed. It removes the local `.venv`, the checkout's `.noodles` registration, and its Serpentine3D bridge. The repository folder, saved graphs and CAD models, and other Serpentine3D plugins stay in place.
+
+For a manual session, use system Python from the repository folder so the script can remove `.venv`.
+
+```bash
+python3 -m noodles.uninstall
+```
+
+If you use a custom Serpentine3D plugin folder, pass its path with `--destination` to both the bridge installer and the uninstaller. Both also read `SERP3D_PLUGIN_DIR` when you omit the option.
+
 ## Work with geometry
 
 - A supported geometry node in **Generate** mode assembles its results into one ParametricObject in Serpentine3D. **Properties** shows the parameters and output. The CAD object can carry its own name, layer, and color.
