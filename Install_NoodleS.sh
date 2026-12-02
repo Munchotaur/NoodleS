@@ -11,4 +11,4 @@ fi
 .venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python -m noodles.install_bridge "$@"
 # .noodles file association is Windows-only; skip on Linux.
-echo "Ready. Run ./Launch NoodleS.sh"
+echo "Ready. Run ./Launch_NoodleS.sh"
